@@ -1,198 +1,128 @@
-/**
- * Lumi Skin Glow - Backend API Client (Vercel Serverless -> Google Apps Script -> Google Drive JSON)
- * Includes automatic LocalStorage synchronization fallback so the store works offline or pre-deployment.
- */
-const StoreAPI = {
-  LOCAL_KEYS: {
-    products: 'lumi_db_products',
-    reviews: 'lumi_db_reviews',
-    orders: 'lumi_db_orders',
-    messages: 'lumi_db_messages'
+// js/api.js
+
+const LUMI_PRODUCTS = [
+  {
+    id: "lumi-01",
+    brand: "Focallure",
+    name: "Velvet Blur Lip Tint",
+    category: "Makeup",
+    price: 149,
+    badge: "Best Seller",
+    description: "Soft matte, non-clumpy finish with all-day natural pink glow.",
+    image: "images/focallure-velvet-tint.jpg"
   },
-
-  getLocal(key, fallback) {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : fallback;
-    } catch {
-      return fallback;
-    }
+  {
+    id: "lumi-02",
+    brand: "Luxe Organix",
+    name: "Aloe Vera Soothing Gel",
+    category: "Skincare",
+    price: 199,
+    badge: "Hydrating",
+    description: "99.85% pure aloe vera soothing moisturizer curated for Filipina skin.",
+    image: "images/aloe-gel.jpg"
   },
-
-  setLocal(key, data) {
-    try {
-      localStorage.setItem(key, JSON.stringify(data));
-    } catch (e) {
-      console.warn('LocalStorage quota warning:', e);
-    }
+  {
+    id: "lumi-03",
+    brand: "Brilliant Skin",
+    name: "Rejuvenating Facial Set",
+    category: "Skincare",
+    price: 300,
+    badge: "Glow Kit",
+    description: "Complete 4-in-1 facial set for brighter, glass-skin radiance.",
+    image: "images/rejuv-set.jpg"
   },
-
-  async initStoreData() {
-    try {
-      const res = await fetch(`${STORE_CONFIG.apiEndpoint}?action=init`);
-      const data = await res.json();
-      if (data.ok) {
-        let products = data.products && data.products.length ? data.products : DEFAULT_PRODUCTS;
-        if (!data.products || data.products.length === 0) {
-          // Seed Google Drive products.json on first run
-          fetch(STORE_CONFIG.apiEndpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'seed_products', products: DEFAULT_PRODUCTS })
-          }).catch(() => {});
-        }
-        const reviews = data.reviews && data.reviews.length ? data.reviews : DEFAULT_REVIEWS;
-        this.setLocal(this.LOCAL_KEYS.products, products);
-        this.setLocal(this.LOCAL_KEYS.reviews, reviews);
-        return { products, reviews, source: 'gdrive' };
-      }
-    } catch (err) {
-      console.info('Using local cached database:', err.message);
-    }
-
-    const products = this.getLocal(this.LOCAL_KEYS.products, DEFAULT_PRODUCTS);
-    const reviews = this.getLocal(this.LOCAL_KEYS.reviews, DEFAULT_REVIEWS);
-    return { products, reviews, source: 'local' };
+  {
+    id: "lumi-04",
+    brand: "Luxe Organix",
+    name: "Cica Rescue Regimen Set",
+    category: "Skincare",
+    price: 449,
+    badge: "Sensitive Safe",
+    description: "Calming Centella Asiatica skincare set to soothe and repair skin barrier.",
+    image: "images/cica-rescue-set.jpg"
   },
-
-  async createOrder(orderPayload) {
-    // Save locally first for instant resilience
-    const localOrders = this.getLocal(this.LOCAL_KEYS.orders, []);
-    if (localOrders.some(o => o.gcashRef === orderPayload.gcashRef)) {
-      return { ok: false, error: 'Duplicate GCash Reference Number detected.' };
-    }
-
-    try {
-      const res = await fetch(STORE_CONFIG.apiEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'create_order', order: orderPayload })
-      });
-      const data = await res.json();
-      if (data.ok && data.order) {
-        localOrders.unshift(data.order);
-        this.setLocal(this.LOCAL_KEYS.orders, localOrders);
-        return data;
-      }
-      if (data.error && !data.fallback) {
-        return data;
-      }
-    } catch (err) {
-      console.info('Saving order to local fallback:', err.message);
-    }
-
-    const offlineOrder = {
-      ...orderPayload,
-      receiptBase64: undefined,
-      paymentStatus: 'Pending Auto-Verification',
-      orderStatus: 'Order Placed',
-      createdAt: new Date().toISOString()
-    };
-    localOrders.unshift(offlineOrder);
-    this.setLocal(this.LOCAL_KEYS.orders, localOrders);
-    return { ok: true, order: offlineOrder, offlineMode: true };
+  {
+    id: "lumi-05",
+    brand: "Focallure",
+    name: "Mirror Dewy Lip Tint",
+    category: "Makeup",
+    price: 159,
+    badge: "Trending",
+    description: "High-shine glassy lip stain that keeps lips plump and moisturized.",
+    image: "images/focallure-gloss-tint.jpg"
   },
-
-  async trackOrder(query) {
-    const clean = query.trim().toUpperCase();
-    try {
-      const res = await fetch(`${STORE_CONFIG.apiEndpoint}?action=track_order&query=${encodeURIComponent(clean)}`);
-      const data = await res.json();
-      if (data.ok) return data;
-    } catch {}
-
-    const localOrders = this.getLocal(this.LOCAL_KEYS.orders, []);
-    const found = localOrders.find(
-      o => o.orderId.toUpperCase() === clean || (o.gcashRef && o.gcashRef.toUpperCase() === clean)
-    );
-    return found
-      ? { ok: true, order: found }
-      : { ok: false, error: 'No order found matching that Order ID or 13-digit GCash Ref.' };
+  {
+    id: "lumi-06",
+    brand: "Focallure",
+    name: "Juicy Hydrating Lip Tint",
+    category: "Makeup",
+    price: 149,
+    badge: "Popular",
+    description: "Lightweight fruity water-gel tint with buildable rosy payoff.",
+    image: "images/focallure-juicy-tint.jpg"
   },
-
-  async addReview(reviewPayload) {
-    const localReviews = this.getLocal(this.LOCAL_KEYS.reviews, DEFAULT_REVIEWS);
-    try {
-      const res = await fetch(STORE_CONFIG.apiEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'add_review', review: reviewPayload })
-      });
-      const data = await res.json();
-      if (data.ok && data.review) {
-        localReviews.unshift(data.review);
-        this.setLocal(this.LOCAL_KEYS.reviews, localReviews);
-        return data;
-      }
-    } catch {}
-
-    const newRev = {
-      id: 'REV-' + Date.now(),
-      ...reviewPayload,
-      verified: true,
-      date: new Date().toISOString().split('T')[0]
-    };
-    localReviews.unshift(newRev);
-    this.setLocal(this.LOCAL_KEYS.reviews, localReviews);
-    return { ok: true, review: newRev };
+  {
+    id: "lumi-07",
+    brand: "O.TWO.O",
+    name: "Liquid Cover Concealer",
+    category: "Makeup",
+    price: 179,
+    badge: "High Coverage",
+    description: "Creamy, crease-proof liquid concealer that brightens dark circles.",
+    image: "images/otwoo-concealer.jpg"
   },
-
-  async sendContactMessage(msgPayload) {
-    try {
-      const res = await fetch(STORE_CONFIG.apiEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'contact_message', message: msgPayload })
-      });
-      const data = await res.json();
-      if (data.ok) return data;
-    } catch {}
-
-    const localMsgs = this.getLocal(this.LOCAL_KEYS.messages, []);
-    const ticket = {
-      ticketId: 'TKT-' + Math.floor(100000 + Math.random() * 900000),
-      ...msgPayload,
-      status: 'Open',
-      createdAt: new Date().toISOString()
-    };
-    localMsgs.unshift(ticket);
-    this.setLocal(this.LOCAL_KEYS.messages, localMsgs);
-    return { ok: true, ticket };
+  {
+    id: "lumi-08",
+    brand: "bareMinerals",
+    name: "BarePro 24HR Matte Foundation",
+    category: "Makeup",
+    price: 399,
+    badge: "Long-Wear",
+    description: "Breathable oil-control liquid foundation suited for humid weather.",
+    image: "images/bareminerals-foundation.jpg"
   },
-
-  async getAdminData() {
-    try {
-      const res = await fetch(`${STORE_CONFIG.apiEndpoint}?action=admin_orders`);
-      const data = await res.json();
-      if (data.ok) return data;
-    } catch {}
-
-    return {
-      ok: true,
-      orders: this.getLocal(this.LOCAL_KEYS.orders, []),
-      messages: this.getLocal(this.LOCAL_KEYS.messages, [])
-    };
+  {
+    id: "lumi-09",
+    brand: "Sea Makeup",
+    name: "Loose Setting Powder",
+    category: "Makeup",
+    price: 229,
+    badge: "Oil Control",
+    description: "Micro-fine blurring setting powder for a smooth, poreless finish.",
+    image: "images/sea-makeup-powder.jpg"
   },
-
-  async updateOrderStatus(orderId, paymentStatus, orderStatus) {
-    try {
-      const res = await fetch(STORE_CONFIG.apiEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'update_order_status', orderId, paymentStatus, orderStatus })
-      });
-      const data = await res.json();
-      if (data.ok) return data;
-    } catch {}
-
-    const localOrders = this.getLocal(this.LOCAL_KEYS.orders, []);
-    const idx = localOrders.findIndex(o => o.orderId === orderId);
-    if (idx !== -1) {
-      localOrders[idx].paymentStatus = paymentStatus;
-      localOrders[idx].orderStatus = orderStatus;
-      this.setLocal(this.LOCAL_KEYS.orders, localOrders);
-      return { ok: true, order: localOrders[idx] };
-    }
-    return { ok: false, error: 'Order not found' };
+  {
+    id: "lumi-10",
+    brand: "Vice Cosmetics",
+    name: "Creamy Blush Stick",
+    category: "Makeup",
+    price: 245,
+    badge: "Pinoy Fave",
+    description: "Easy-to-blend cream blush stick for a fresh flushed pink cheek.",
+    image: "images/vice-blush-stick.jpg"
   }
-};
+];
+
+// Global reference para magamit din ng cart.js at chatbot.js
+window.LUMI_PRODUCTS = LUMI_PRODUCTS;
+window.PRODUCTS = LUMI_PRODUCTS;
+
+async function getStoreProducts() {
+  try {
+    const gasUrl = (typeof CONFIG !== "undefined") ? (CONFIG.GAS_URL || CONFIG.APPS_SCRIPT_URL) : "";
+    if (gasUrl && gasUrl.startsWith("http")) {
+      const res = await fetch(`${gasUrl}?action=getProducts`);
+      if (res.ok) {
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : data.products;
+        if (Array.isArray(list) && list.length > 0) {
+          window.PRODUCTS = list;
+          return list;
+        }
+      }
+    }
+  } catch (err) {
+    console.warn("Using built-in Lumi Skin Glow catalog:", err);
+  }
+  return LUMI_PRODUCTS;
+}

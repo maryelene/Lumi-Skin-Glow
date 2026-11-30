@@ -17,8 +17,6 @@
       color: #1f1627;
       overflow-x: hidden;
     }
-
-    /* Navbar */
     header {
       background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
@@ -65,7 +63,6 @@
       font-weight: 600;
       font-size: 14px;
       padding-bottom: 4px;
-      transition: color 0.2s;
     }
     .nav-links a:hover,
     .nav-links a.active {
@@ -107,16 +104,14 @@
       padding: 2px 7px;
       border-radius: 999px;
     }
-
-    /* Hero Section */
     .hero-section {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 56px 24px 64px;
+      padding: 52px 24px 60px;
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       align-items: center;
-      gap: 48px;
+      gap: 44px;
     }
     .hero-badge {
       display: inline-block;
@@ -136,9 +131,7 @@
       margin: 0 0 18px;
       color: #1f1627;
     }
-    .hero-title span {
-      color: #d61f69;
-    }
+    .hero-title span { color: #d61f69; }
     .hero-desc {
       font-size: 16px;
       line-height: 1.65;
@@ -189,8 +182,6 @@
       font-size: 12px;
       color: #6b6175;
     }
-
-    /* Hero Feature Card */
     .hero-card {
       background: #ffffff;
       border-radius: 28px;
@@ -206,9 +197,7 @@
       background: #fff5f8;
       display: block;
     }
-    .hero-card-footer {
-      padding: 16px 8px 4px;
-    }
+    .hero-card-footer { padding: 16px 8px 4px; }
     .hero-card-top {
       display: flex;
       align-items: center;
@@ -223,8 +212,6 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
-
-    /* Best Sellers Section */
     .featured-section {
       max-width: 1200px;
       margin: 20px auto 88px;
@@ -249,8 +236,6 @@
       grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
       gap: 24px;
     }
-
-    /* Floating AI Button & Modals */
     .floating-ai-btn {
       position: fixed;
       bottom: 24px;
@@ -284,7 +269,6 @@
       padding: 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
     }
-
     footer {
       background: #fff5f8;
       border-top: 1px solid #fce7f3;
@@ -293,18 +277,13 @@
       font-size: 13px;
       color: #6b6175;
     }
-
     @media (max-width: 860px) {
-      .hero-section {
-        grid-template-columns: 1fr;
-        padding-top: 32px;
-      }
+      .hero-section { grid-template-columns: 1fr; padding-top: 32px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation Header -->
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand"><span class="brand-dot"></span> Lumi Skin Glow</a>
@@ -323,7 +302,6 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
   <main>
     <section class="hero-section">
       <div>
@@ -355,35 +333,35 @@
       <div class="hero-card">
         <img
           src="images/focallure-velvet-tint.jpg"
-          alt="Focallure Velvet Blur Lip Tint"
+          alt="Focallure Velvet Matte Pro-Blur Lip Tint"
           class="hero-card-img"
-          onerror="this.onerror=null;this.src='https://placehold.co/600x450/fce7f3/d61f69?text=Velvet+Blur+Lip+Tint';"
+          onerror="this.onerror=null;this.src='https://placehold.co/600x450/fce7f3/d61f69?text=Focallure+Velvet+Lip+Tint';"
         />
         <div class="hero-card-footer">
           <div class="hero-card-top">
             <span class="pill-bestseller">Best Seller</span>
-            <strong style="font-size:17px;color:#1f1627;">Velvet Blur Lip Tint</strong>
+            <strong style="font-size:17px;color:#1f1627;">Focallure Velvet Blur Lip Tint</strong>
           </div>
           <p style="margin:0;font-size:14px;color:#5c5266;">Soft matte, non-clumpy finish • <strong>₱149</strong></p>
         </div>
       </div>
     </section>
 
-    <!-- Featured Products Section (Rendered by js/main.js) -->
+    <!-- Best Sellers Grid (Rendered automatically by js/main.js) -->
     <section class="featured-section">
       <div class="section-header">
         <div>
           <span class="hero-badge" style="margin-bottom:0;">CURATED FAVORITES</span>
           <h2>Best-Selling Glow Essentials</h2>
         </div>
-        <a href="products.html" style="color:#d61f69;font-weight:700;text-decoration:none;font-size:14px;">View All Products →</a>
+        <a href="products.html" style="color:#d61f69;font-weight:700;text-decoration:none;font-size:14px;">View All 10 Products →</a>
       </div>
 
       <div id="featured-products" class="products-grid"></div>
     </section>
   </main>
 
-  <!-- Bag / Cart Modal -->
+  <!-- Bag Modal -->
   <div id="cart-modal" class="modal-backdrop">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
@@ -395,7 +373,7 @@
         <span>Total</span>
         <span id="cart-total-amount">₱0</span>
       </div>
-      <button type="button" class="btn-primary" style="width:100%;" onclick="if(typeof proceedToCheckout==='function'){proceedToCheckout();}else{alert('Proceeding to checkout...');}">
+      <button type="button" class="btn-primary" style="width:100%;" onclick="if(typeof proceedToCheckout==='function'){proceedToCheckout();}else{alert('Proceeding to GCash checkout...');}">
         Checkout with GCash
       </button>
     </div>
@@ -423,7 +401,7 @@
         <button type="button" onclick="closeModal('chat-modal')" style="background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
       </div>
       <div id="chat-messages" style="height:220px;overflow-y:auto;background:#fff5f8;border-radius:14px;padding:12px;font-size:13px;margin-bottom:12px;">
-        <p style="margin:0;color:#4b4254;">Hi! Ask me for skincare routines or makeup shade recommendations for Filipina skin.</p>
+        <p style="margin:0;color:#4b4254;">Hi! Ask me for skincare routines or makeup recommendations for Filipina skin.</p>
       </div>
       <div style="display:flex;gap:8px;">
         <input id="chat-input" type="text" placeholder="Type your skincare question..." style="flex:1;padding:10px 14px;border-radius:999px;border:1px solid #fbcfe8;outline:none;" />
@@ -432,29 +410,21 @@
     </div>
   </div>
 
-  <!-- Floating AI Button -->
   <button type="button" class="floating-ai-btn" onclick="openChatWidget()">✨ LumiGlow AI</button>
 
   <footer>
     © 2026 Lumi Skin Glow. Curated Skincare &amp; Makeup for Filipina Skin.
   </footer>
 
-  <!-- Safe UI Helper Functions -->
   <script>
     function openCartDrawer() {
       if (typeof renderCartDrawer === "function") renderCartDrawer();
       else renderFallbackCart();
       document.getElementById("cart-modal").style.display = "flex";
     }
-    function openTrackModal() {
-      document.getElementById("track-modal").style.display = "flex";
-    }
-    function openChatWidget() {
-      document.getElementById("chat-modal").style.display = "flex";
-    }
-    function closeModal(id) {
-      document.getElementById(id).style.display = "none";
-    }
+    function openTrackModal() { document.getElementById("track-modal").style.display = "flex"; }
+    function openChatWidget() { document.getElementById("chat-modal").style.display = "flex"; }
+    function closeModal(id) { document.getElementById(id).style.display = "none"; }
     function renderFallbackCart() {
       const box = document.getElementById("cart-items-container");
       const totalEl = document.getElementById("cart-total-amount");
@@ -485,7 +455,7 @@
       const log = document.getElementById("chat-messages");
       if (!input.value.trim()) return;
       log.innerHTML += `<p style="margin:8px 0;text-align:right;"><strong>You:</strong> ${input.value}</p>`;
-      log.innerHTML += `<p style="margin:8px 0;color:#d61f69;"><strong>LumiGlow AI:</strong> For daily hydration and glass skin, pair Luxe Organix Aloe Vera Soothing Gel with Focallure Velvet Blur Lip Tint!</p>`;
+      log.innerHTML += `<p style="margin:8px 0;color:#d61f69;"><strong>LumiGlow AI:</strong> Pair Luxe Organix Aloe Vera Soothing Gel (₱129) with Focallure Velvet Matte Pro-Blur Lip Tint (₱149) for an effortless fresh glow!</p>`;
       input.value = "";
       log.scrollTop = log.scrollHeight;
     }

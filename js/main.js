@@ -1,4 +1,4 @@
-// js/main.js — Renders Products with Accurate Product Illustrations & Cart Sync
+a// js/main.js — Renders Products, Fly-to-Cart Animation, Buy Now Button & Cart Sync
 
 let storeProducts = [];
 let currentCategory = "All";
@@ -19,12 +19,10 @@ function getAccurateProductSvg(product) {
   let svg = "";
 
   if (id === "lumi-02") {
-    // Brilliant Skin Rejuv Set (Pink & White 4-in-1 Box + Toner + Sunscreen + Cream)
     svg = `
       <svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
         <rect width="500" height="500" fill="#fff5f9"/>
         <ellipse cx="250" cy="405" rx="175" ry="18" fill="#fbcfe8" opacity="0.6"/>
-        <!-- Main Box -->
         <rect x="175" y="135" width="190" height="245" rx="14" fill="#ffffff" stroke="#f472b6" stroke-width="3"/>
         <rect x="175" y="135" width="190" height="42" rx="12" fill="#db2777"/>
         <rect x="175" y="335" width="190" height="45" rx="12" fill="#db2777"/>
@@ -32,40 +30,32 @@ function getAccurateProductSvg(product) {
         <text x="270" y="242" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#4b5563">ESSENTIALS</text>
         <circle cx="270" cy="288" r="28" fill="#fce7f3"/>
         <text x="270" y="363" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="800" fill="#ffffff">BRILLIANT REJUV SET</text>
-        <!-- Toner Bottle -->
         <rect x="115" y="215" width="48" height="165" rx="12" fill="#ffffff" stroke="#e5e7eb" stroke-width="2"/>
         <rect x="123" y="185" width="32" height="32" rx="8" fill="#be185d"/>
         <rect x="117" y="265" width="44" height="55" fill="#fbcfe8"/>
-        <!-- Sunscreen Tube -->
         <polygon points="62,250 104,250 96,355 70,355" fill="#ffffff" stroke="#db2777" stroke-width="2"/>
         <rect x="70" y="355" width="26" height="25" rx="4" fill="#db2777"/>
         <text x="83" y="305" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="800" fill="#be185d">SPF 30</text>
-        <!-- Cream Jar -->
         <rect x="372" y="315" width="66" height="65" rx="14" fill="#ffffff" stroke="#f472b6" stroke-width="2.5"/>
         <rect x="372" y="315" width="66" height="18" rx="8" fill="#db2777"/>
         <text x="250" y="76" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="800" letter-spacing="2" fill="#be185d">BRILLIANT SKIN ESSENTIALS</text>
         <text x="250" y="102" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="600" fill="#6b7280">4-in-1 Facial Rejuvenating Set</text>
       </svg>`;
   } else if (id === "lumi-04") {
-    // Luxe Organix Cica Rescue Set (Mint Green Bottles & Tubes)
     svg = `
       <svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
         <rect width="500" height="500" fill="#f0fdf9"/>
         <ellipse cx="250" cy="405" rx="185" ry="18" fill="#a7f3d0" opacity="0.65"/>
-        <!-- Cleanser Tube -->
         <rect x="75" y="165" width="66" height="190" rx="14" fill="#ffffff" stroke="#6ee7b7" stroke-width="2.5"/>
         <rect x="85" y="355" width="46" height="25" rx="6" fill="#10b981"/>
         <text x="108" y="235" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#059669">CICA</text>
-        <!-- Calming Cream Pump -->
         <rect x="158" y="210" width="62" height="170" rx="16" fill="#34d399"/>
         <rect x="174" y="175" width="30" height="35" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
         <text x="189" y="280" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="800" fill="#ffffff">CICA</text>
-        <!-- Toner Tall Bottle -->
         <rect x="236" y="140" width="68" height="240" rx="16" fill="#10b981"/>
         <rect x="242" y="115" width="56" height="30" rx="8" fill="#059669"/>
         <text x="270" y="255" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#ffffff">CICA</text>
         <text x="270" y="274" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#ecfdf5">TONER</text>
-        <!-- Serum Dropper + Jar -->
         <rect x="322" y="195" width="52" height="110" rx="14" fill="#059669"/>
         <rect x="338" y="155" width="20" height="40" rx="8" fill="#ffffff" stroke="#6ee7b7" stroke-width="2"/>
         <rect x="320" y="320" width="105" height="60" rx="14" fill="#10b981"/>
@@ -74,7 +64,6 @@ function getAccurateProductSvg(product) {
         <text x="250" y="92" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#10b981">Cica Rescue Complete Regimen</text>
       </svg>`;
   } else if (id === "lumi-05") {
-    // Focallure Glossy Dewy Mirror Lip Tint (Metallic Silver Cap + Glassy Pink Bottle)
     svg = `
       <svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
         <defs>
@@ -86,13 +75,11 @@ function getAccurateProductSvg(product) {
         </defs>
         <rect width="500" height="500" fill="#faf5ff"/>
         <ellipse cx="250" cy="410" rx="140" ry="18" fill="#e9d5ff" opacity="0.7"/>
-        <!-- Main Mirror Tint Bottle -->
         <g transform="rotate(-14 215 265)">
           <rect x="165" y="150" width="96" height="145" rx="22" fill="url(#silverCap)" stroke="#9ca3af" stroke-width="2"/>
           <rect x="168" y="285" width="90" height="82" rx="24" fill="#f43f5e" opacity="0.88"/>
           <text x="213" y="335" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" letter-spacing="1.5" fill="#ffffff">FOCALLURE</text>
         </g>
-        <!-- Applicator Wand -->
         <g transform="rotate(14 335 245)">
           <rect x="331" y="155" width="8" height="145" rx="4" fill="#e5e7eb"/>
           <ellipse cx="335" cy="145" rx="11" ry="22" fill="#e11d48"/>
@@ -102,21 +89,16 @@ function getAccurateProductSvg(product) {
         <text x="250" y="94" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#6b7280">Glossy Dewy Mirror Lip Tint</text>
       </svg>`;
   } else if (id === "lumi-06") {
-    // Focallure Juicy Hydrating Lip Tint (3 Rosy Clear Tubes + Applicator)
     svg = `
       <svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
         <rect width="500" height="500" fill="#fff1f5"/>
         <ellipse cx="250" cy="408" rx="170" ry="16" fill="#fecdd3" opacity="0.7"/>
-        <!-- Tube 1 -->
         <rect x="105" y="145" width="54" height="235" rx="12" fill="#fda4af" stroke="#fb7185" stroke-width="2"/>
         <rect x="105" y="145" width="54" height="58" rx="10" fill="#ffe4e6" opacity="0.85"/>
-        <!-- Tube 2 -->
         <rect x="175" y="145" width="54" height="235" rx="12" fill="#f43f5e" opacity="0.82" stroke="#e11d48" stroke-width="2"/>
         <rect x="175" y="145" width="54" height="58" rx="10" fill="#ffe4e6" opacity="0.85"/>
-        <!-- Tube 3 -->
         <rect x="245" y="145" width="54" height="235" rx="12" fill="#fb7185" stroke="#f43f5e" stroke-width="2"/>
         <rect x="245" y="145" width="54" height="58" rx="10" fill="#ffe4e6" opacity="0.85"/>
-        <!-- Open Cap + Wand -->
         <rect x="338" y="210" width="8" height="115" rx="4" fill="#e5e7eb"/>
         <ellipse cx="342" cy="198" rx="10" ry="20" fill="#be123c"/>
         <rect x="315" y="322" width="54" height="58" rx="10" fill="#e11d48"/>
@@ -124,15 +106,11 @@ function getAccurateProductSvg(product) {
         <text x="250" y="94" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#6b7280">Juicy Hydrating Lip Tint (2g)</text>
       </svg>`;
   } else if (id === "lumi-08") {
-    // bareMinerals BAREPRO 24 HR Wear Matte Liquid Foundation
     svg = `
       <svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
         <rect width="500" height="500" fill="#fdf8f4"/>
-        <!-- Foundation Swatch -->
         <path d="M135,345 Q220,175 355,145 Q380,175 280,295 Q215,375 135,345 Z" fill="#e7c3a5" opacity="0.7"/>
-        <!-- Matte Black Cap -->
         <rect x="208" y="105" width="84" height="82" rx="10" fill="#1f2937"/>
-        <!-- Frosted Glass Bottle -->
         <rect x="204" y="185" width="92" height="205" rx="16" fill="#dfb391" stroke="#c89a78" stroke-width="2"/>
         <rect x="204" y="355" width="92" height="35" rx="12" fill="#f3e8df" opacity="0.8"/>
         <text x="250" y="232" text-anchor="middle" font-family="serif" font-size="15" font-weight="700" fill="#1f2937">bareMinerals</text>
@@ -201,16 +179,28 @@ function buildProductCard(product) {
         </p>
       </div>
 
-      <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid #fdf2f8;gap:8px;">
-        <span style="font-size:18px;font-weight:800;color:#1f1627;">
-          ₱${Number(product.price).toLocaleString()}
-        </span>
-        <button 
-          type="button"
-          onclick="handleAddProduct('${product.id}')"
-          style="background:#d61f69;color:#ffffff;border:none;padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;">
-          + Add to Bag
-        </button>
+      <div style="padding-top:12px;border-top:1px solid #fdf2f8;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <span style="font-size:18px;font-weight:800;color:#1f1627;">
+            ₱${Number(product.price).toLocaleString()}
+          </span>
+          <span style="font-size:11px;color:#10b981;font-weight:700;">● In Stock</span>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button 
+            type="button"
+            onclick="handleAddProduct('${product.id}', this)"
+            style="flex:1;background:#fff0f6;color:#d61f69;border:1.5px solid #f9a8d4;padding:9px 10px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">
+            + Add to Bag
+          </button>
+          <button 
+            type="button"
+            onclick="handleBuyNow('${product.id}')"
+            style="flex:0.8;background:#d61f69;color:#ffffff;border:none;padding:9px 14px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 4px 12px rgba(214,31,105,0.25);">
+            Buy
+          </button>
+        </div>
       </div>
     </div>
   `;
@@ -261,26 +251,96 @@ function handleSearch(text) {
   renderAllProductSections();
 }
 
-function handleAddProduct(productId) {
-  const item = storeProducts.find((p) => p.id === productId);
-  if (!item) return;
-
+function saveItemToBag(item) {
   if (typeof addToCart === "function") {
     addToCart(item);
-    syncBagBadge();
-    return;
   }
-
   const cart = JSON.parse(localStorage.getItem("lumi_cart") || "[]");
-  const existing = cart.find((c) => c.id === productId);
+  const existing = cart.find((c) => c.id === item.id);
   if (existing) {
     existing.qty = (existing.qty || 1) + 1;
   } else {
     cart.push({ ...item, qty: 1 });
   }
   localStorage.setItem("lumi_cart", JSON.stringify(cart));
+}
+
+function animateFloatToCart(btnEl, onComplete) {
+  const bagTarget = document.querySelector(".btn-bag") || document.getElementById("bag-count");
+  const card = btnEl ? btnEl.closest(".lumi-card") : null;
+  const sourceImg = card ? card.querySelector("img") : null;
+
+  if (!sourceImg || !bagTarget) {
+    if (typeof onComplete === "function") onComplete();
+    return;
+  }
+
+  const startRect = sourceImg.getBoundingClientRect();
+  const endRect = bagTarget.getBoundingClientRect();
+
+  const flyer = sourceImg.cloneNode(true);
+  flyer.style.position = "fixed";
+  flyer.style.left = startRect.left + "px";
+  flyer.style.top = startRect.top + "px";
+  flyer.style.width = startRect.width + "px";
+  flyer.style.height = startRect.height + "px";
+  flyer.style.borderRadius = "16px";
+  flyer.style.objectFit = "cover";
+  flyer.style.zIndex = "9999";
+  flyer.style.pointerEvents = "none";
+  flyer.style.boxShadow = "0 16px 32px rgba(214, 31, 105, 0.35)";
+  flyer.style.transition = "all 0.72s cubic-bezier(0.22, 1, 0.36, 1)";
+
+  document.body.appendChild(flyer);
+
+  // Force browser layout before starting flight
+  flyer.getBoundingClientRect();
+
+  requestAnimationFrame(() => {
+    flyer.style.left = endRect.left + endRect.width / 2 - 18 + "px";
+    flyer.style.top = endRect.top + endRect.height / 2 - 18 + "px";
+    flyer.style.width = "36px";
+    flyer.style.height = "36px";
+    flyer.style.borderRadius = "50%";
+    flyer.style.opacity = "0.25";
+    flyer.style.transform = "scale(0.5) rotate(12deg)";
+  });
+
+  setTimeout(() => {
+    flyer.remove();
+    if (typeof onComplete === "function") onComplete();
+
+    // Subtle bounce effect on the Bag button
+    bagTarget.style.transition = "transform 0.22s ease";
+    bagTarget.style.transform = "scale(1.18)";
+    setTimeout(() => {
+      bagTarget.style.transform = "scale(1)";
+    }, 220);
+  }, 730);
+}
+
+// + Add to Bag: Floating animation papunta sa cart, walang alert popup
+function handleAddProduct(productId, btnEl) {
+  const item = storeProducts.find((p) => p.id === productId);
+  if (!item) return;
+
+  animateFloatToCart(btnEl, () => {
+    saveItemToBag(item);
+    syncBagBadge();
+  });
+}
+
+// Buy button: Idadagdag sa bag at bubuksan agad ang checkout modal
+function handleBuyNow(productId) {
+  const item = storeProducts.find((p) => p.id === productId);
+  if (!item) return;
+
+  saveItemToBag(item);
   syncBagBadge();
-  alert(`Added ${item.brand} - ${item.name} (₱${Number(item.price).toLocaleString()}) to your bag!`);
+
+  if (typeof openCartDrawer === "function") {
+    openCartDrawer();
+  }
 }
 
 function syncBagBadge() {

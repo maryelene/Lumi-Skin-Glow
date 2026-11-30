@@ -1,4 +1,4 @@
-// js/main.js — Renders Products, Smart Image Fallbacks, Filters & Cart Connection
+// js/main.js — Renders Products, Smart Image Fallbacks, Branded Art & Cart
 
 let storeProducts = [];
 let currentCategory = "All";
@@ -14,6 +14,43 @@ async function initStore() {
   syncBagBadge();
 }
 
+function escapeXml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function createBrandedArtUri(product) {
+  const brand = escapeXml((product.brand || "LUMI SKIN GLOW").toUpperCase());
+  const rawName = product.name || "Beauty Essential";
+  const line1 = escapeXml(rawName.length > 24 ? rawName.slice(0, 24) : rawName);
+  const line2 = escapeXml(rawName.length > 24 ? rawName.slice(24, 48) : product.category || "Skincare & Makeup");
+
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fff0f6"/>
+          <stop offset="100%" stop-color="#ffd6e7"/>
+        </linearGradient>
+      </defs>
+      <rect width="500" height="500" fill="url(#bg)"/>
+      <circle cx="250" cy="195" r="95" fill="#ffffff" opacity="0.85"/>
+      <rect x="225" y="130" width="50" height="26" rx="6" fill="#d61f69"/>
+      <rect x="218" y="156" width="64" height="102" rx="14" fill="#f472b6"/>
+      <rect x="228" y="176" width="44" height="56" rx="6" fill="#ffffff" opacity="0.9"/>
+      <text x="250" y="330" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" letter-spacing="2" fill="#d61f69">${brand}</text>
+      <text x="250" y="362" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="700" fill="#1f1627">${line1}</text>
+      <text x="250" y="388" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="500" fill="#6b6175">${line2}</text>
+      <text x="250" y="445" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#be185d">LUMI SKIN GLOW • AUTHENTIC</text>
+    </svg>
+  `.trim();
+
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
 function handleImgError(imgEl, productId) {
   const product = storeProducts.find((p) => p.id === productId);
   const step = Number(imgEl.dataset.retry || "0");
@@ -24,7 +61,9 @@ function handleImgError(imgEl, productId) {
     imgEl.src = candidates[step];
   } else {
     imgEl.onerror = null;
-    imgEl.src = "https://placehold.co/500x500/fce7f3/d61f69?text=Lumi+Skin+Glow";
+    imgEl.src = product
+      ? createBrandedArtUri(product)
+      : "https://placehold.co/500x500/fce7f3/d61f69?text=Lumi+Skin+Glow";
   }
 }
 
@@ -37,7 +76,6 @@ function buildProductCard(product) {
           <img 
             src="${product.image}" 
             alt="${product.brand} ${product.name}"
-            loading="lazy"
             onerror="handleImgError(this, '${product.id}')"
             style="width:100%;height:100%;object-fit:cover;display:block;"
           />

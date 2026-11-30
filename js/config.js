@@ -24,7 +24,7 @@ const STORE_CONFIG = {
   chatEndpoint: '/api/chat',
   freeShippingThreshold: 599,
   standardShippingFee: 65,
-  adminPin: '', // Default PIN for Store Admin Order Manager
+  adminPin: '052109', // Default PIN for Store Admin Order Manager
   gcash: {
     qrImage: 'images/gcash-qr.jpg',
     accountName: 'ADOLFO EMERSON DIONIO.',

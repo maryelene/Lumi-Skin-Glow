@@ -24,11 +24,11 @@ const STORE_CONFIG = {
   chatEndpoint: '/api/chat',
   freeShippingThreshold: 599,
   standardShippingFee: 65,
-  adminPin: '2026', // Default PIN for Store Admin Order Manager
+  adminPin: '', // Default PIN for Store Admin Order Manager
   gcash: {
     qrImage: 'images/gcash-qr.jpg',
-    accountName: 'AD***O EM****N D.',
-    mobileMasked: '+63 952 637 ••••',
+    accountName: 'ADOLFO EMERSON DIONIO.',
+    mobileMasked: '+63 952 637 4549',
     userIdMasked: '•••••••••••639NJ9'
   },
   promoCodes: {

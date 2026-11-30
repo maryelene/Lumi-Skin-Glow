@@ -1,4 +1,4 @@
-// js/main.js — Renders Products, Filters, Search & Cart Connection
+// js/main.js — Renders Products, Smart Image Fallbacks, Filters & Cart Connection
 
 let storeProducts = [];
 let currentCategory = "All";
@@ -14,15 +14,14 @@ async function initStore() {
   syncBagBadge();
 }
 
-function handleImgError(imgEl, originalPath) {
+function handleImgError(imgEl, productId) {
+  const product = storeProducts.find((p) => p.id === productId);
   const step = Number(imgEl.dataset.retry || "0");
-  const base = originalPath.replace(/\.(jpg|jpeg|png|webp)$/i, "");
-  if (step === 0) {
-    imgEl.dataset.retry = "1";
-    imgEl.src = base + ".png";
-  } else if (step === 1) {
-    imgEl.dataset.retry = "2";
-    imgEl.src = base + ".jpeg";
+  const candidates = product && Array.isArray(product.fallbacks) ? product.fallbacks : [];
+
+  if (step < candidates.length) {
+    imgEl.dataset.retry = String(step + 1);
+    imgEl.src = candidates[step];
   } else {
     imgEl.onerror = null;
     imgEl.src = "https://placehold.co/500x500/fce7f3/d61f69?text=Lumi+Skin+Glow";
@@ -39,7 +38,7 @@ function buildProductCard(product) {
             src="${product.image}" 
             alt="${product.brand} ${product.name}"
             loading="lazy"
-            onerror="handleImgError(this, '${product.image}')"
+            onerror="handleImgError(this, '${product.id}')"
             style="width:100%;height:100%;object-fit:cover;display:block;"
           />
         </div>
@@ -78,7 +77,6 @@ function buildProductCard(product) {
 }
 
 function renderAllProductSections() {
-  // 1. All Products Grid (products.html)
   const productsGrid = document.getElementById("products-grid") || document.getElementById("product-list");
   if (productsGrid) {
     const filtered = storeProducts.filter((item) => {
@@ -97,7 +95,6 @@ function renderAllProductSections() {
       : `<p style="grid-column:1/-1;text-align:center;color:#5c5266;padding:40px 0;">Walang nahanap na product para sa "${currentSearch}".</p>`;
   }
 
-  // 2. Homepage Featured Grid (index.html — top 4 best sellers)
   const featuredGrid = document.getElementById("featured-products");
   if (featuredGrid) {
     featuredGrid.innerHTML = storeProducts.slice(0, 4).map(buildProductCard).join("");
@@ -155,7 +152,6 @@ function syncBagBadge() {
   }
 }
 
-// Siguraduhing tatakbo agad kahit tapos na mag-load ang DOM
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initStore);
 } else {

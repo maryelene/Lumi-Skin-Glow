@@ -1,4 +1,10 @@
-// js/main.js — Instant Product Render, Fly-to-Cart Animation, Buy Button & Cart Sync
+// js/main.js — Lumi Skin Glow Complete Store, Fly-to-Cart & 2-Step GCash Checkout
+
+const GCASH_DETAILS = {
+  accountName: "ADOLFO EMERSON DIONIO", // <-- PALITAN NG GCASH ACCOUNT NAME MO
+  accountNumber: "09526374549",  // <-- PALITAN NG GCASH NUMBER MO
+  qrImage: "gcash-qr.jpg"   // <-- PALITAN KUNG IBA ANG FILENAME NG QR MO SA images/
+};
 
 const FALLBACK_LUMI_PRODUCTS = [
   {
@@ -120,13 +126,14 @@ let storeProducts =
 
 let currentCategory = "All";
 let currentSearch = "";
+let resolvedQrUrl = GCASH_DETAILS.qrImage;
 
 async function initStore() {
-  // 1. Render agad-agad nang walang hinihintay para hindi mawala ang products
+  injectCheckoutModal();
   renderAllProductSections();
   syncBagBadge();
+  detectGcashQrFromGitHub();
 
-  // 2. I-check sa background kung may updated image paths mula sa api.js
   try {
     if (typeof getStoreProducts === "function") {
       const updated = await getStoreProducts();
@@ -137,6 +144,45 @@ async function initStore() {
     }
   } catch (err) {
     console.warn("Background product sync skipped:", err);
+  }
+}
+
+// Kusang hinahanap ang GCash QR file sa images/ folder kung iba ang extension/filename
+async function detectGcashQrFromGitHub() {
+  try {
+    const cachedQr = sessionStorage.getItem("lumi_gcash_qr_url");
+    if (cachedQr) {
+      resolvedQrUrl = cachedQr;
+      return;
+    }
+    const reposRes = await fetch("https://api.github.com/users/maryelene/repos?per_page=30");
+    if (!reposRes.ok) return;
+    const repos = await reposRes.json();
+
+    for (const repo of repos) {
+      if (!repo.name || repo.name.toLowerCase().includes("ecovision")) continue;
+      const imgRes = await fetch(`https://api.github.com/repos/maryelene/${repo.name}/contents/images`);
+      if (imgRes.ok) {
+        const files = await imgRes.json();
+        if (Array.isArray(files)) {
+          const qrFile = files.find((f) => {
+            const lower = f.name.toLowerCase();
+            return (
+              f.type === "file" &&
+              /\.(jpg|jpeg|png|webp)$/i.test(lower) &&
+              (lower.includes("qr") || lower.includes("gcash"))
+            );
+          });
+          if (qrFile) {
+            resolvedQrUrl = `images/${qrFile.name}`;
+            sessionStorage.setItem("lumi_gcash_qr_url", resolvedQrUrl);
+            break;
+          }
+        }
+      }
+    }
+  } catch (e) {
+    // Panatilihin ang GCASH_DETAILS.qrImage
   }
 }
 
@@ -448,7 +494,6 @@ function animateFloatToCart(btnEl, onComplete) {
   }, 710);
 }
 
-// + Add to Bag: Floating animation papunta sa cart, walang alert popup
 function handleAddProduct(productId, btnEl) {
   const list = storeProducts.length ? storeProducts : FALLBACK_LUMI_PRODUCTS;
   const item = list.find((p) => p.id === productId);
@@ -460,7 +505,38 @@ function handleAddProduct(productId, btnEl) {
   });
 }
 
-// Buy button: Idadagdag sa bag at bubuksan agad ang checkout modal
+// =========================================================================
+// 2-STEP CHECKOUT FLOW:
+// Step 1: Fill up Name, Mobile Number, Delivery Address
+// Step 2: GCash QR Code Image + GCash Account Name & GCash Number
+// =========================================================================
+
+let activeCheckoutItems = [];
+let activeCustomerData = { name: "", number: "", address: "" };
+
+function injectCheckoutModal() {
+  if (document.getElementById("lumi-checkout-modal")) return;
+
+  const wrapper = document.createElement("div");
+  wrapper.id = "lumi-checkout-modal";
+  wrapper.style.cssText =
+    "display:none;position:fixed;inset:0;background:rgba(31,22,39,0.55);backdrop-filter:blur(4px);z-index:300;align-items:center;justify-content:center;padding:16px;overflow-y:auto;";
+
+  wrapper.innerHTML = `
+    <div style="background:#ffffff;border-radius:24px;max-width:460px;width:100%;padding:24px;box-shadow:0 24px 60px rgba(214,31,105,0.22);border:1px solid #fce7f3;max-height:92vh;overflow-y:auto;">
+      <div id="lumi-checkout-body"></div>
+    </div>
+  `;
+
+  document.body.appendChild(wrapper);
+}
+
+function closeLumiCheckout() {
+  const modal = document.getElementById("lumi-checkout-modal");
+  if (modal) modal.style.display = "none";
+}
+
+// Pindot ng "Buy" button -> idadagdag ang item at diretso sa Step 1 Form
 function handleBuyNow(productId) {
   const list = storeProducts.length ? storeProducts : FALLBACK_LUMI_PRODUCTS;
   const item = list.find((p) => p.id === productId);
@@ -469,10 +545,299 @@ function handleBuyNow(productId) {
   saveItemToBag(item);
   syncBagBadge();
 
-  if (typeof openCartDrawer === "function") {
-    openCartDrawer();
+  activeCheckoutItems = JSON.parse(localStorage.getItem("lumi_cart") || "[]");
+  if (!activeCheckoutItems.length) {
+    activeCheckoutItems = [{ ...item, qty: 1 }];
+  }
+  openCustomerFormStep();
+}
+
+// Pindot ng "Checkout with GCash" sa loob ng Your Glow Bag -> diretso sa Step 1 Form
+window.proceedToCheckout = function () {
+  const cartModal = document.getElementById("cart-modal");
+  if (cartModal) cartModal.style.display = "none";
+
+  const cart = JSON.parse(localStorage.getItem("lumi_cart") || "[]");
+  if (!cart.length) {
+    alert("Your Glow Bag is empty. Please add a product first.");
+    return;
+  }
+  activeCheckoutItems = cart;
+  openCustomerFormStep();
+};
+
+function openCustomerFormStep() {
+  injectCheckoutModal();
+  const modal = document.getElementById("lumi-checkout-modal");
+  const body = document.getElementById("lumi-checkout-body");
+
+  const totalAmount = activeCheckoutItems.reduce(
+    (sum, i) => sum + Number(i.price) * (Number(i.qty) || 1),
+    0
+  );
+
+  const itemsSummary = activeCheckoutItems
+    .map(
+      (i) =>
+        `<div style="display:flex;justify-content:space-between;font-size:12.5px;color:#4b4254;margin-bottom:4px;">
+          <span>${i.name} × ${i.qty || 1}</span>
+          <strong>₱${(Number(i.price) * (Number(i.qty) || 1)).toLocaleString()}</strong>
+        </div>`
+    )
+    .join("");
+
+  body.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div>
+        <span style="font-size:11px;font-weight:800;color:#d61f69;letter-spacing:0.06em;">STEP 1 OF 2</span>
+        <h3 style="margin:2px 0 0;font-family:'Playfair Display',serif;font-size:22px;color:#1f1627;">Delivery Details</h3>
+      </div>
+      <button type="button" onclick="closeLumiCheckout()" style="background:#fff0f6;color:#d61f69;border:none;width:32px;height:32px;border-radius:50%;font-size:16px;font-weight:700;cursor:pointer;">✕</button>
+    </div>
+
+    <div style="background:#fff5f8;border:1px solid #fce7f3;border-radius:14px;padding:12px 14px;margin-bottom:16px;">
+      ${itemsSummary}
+      <div style="display:flex;justify-content:space-between;border-top:1px dashed #f9a8d4;padding-top:8px;margin-top:8px;font-size:14px;font-weight:800;color:#1f1627;">
+        <span>Total Amount</span>
+        <span style="color:#d61f69;">₱${totalAmount.toLocaleString()}</span>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div>
+        <label style="display:block;font-size:12px;font-weight:700;color:#1f1627;margin-bottom:5px;">Full Name *</label>
+        <input id="checkout-cust-name" type="text" value="${activeCustomerData.name}" placeholder="e.g. Maria Clara Santos"
+          style="width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid #fbcfe8;font-size:13.5px;outline:none;" />
+      </div>
+
+      <div>
+        <label style="display:block;font-size:12px;font-weight:700;color:#1f1627;margin-bottom:5px;">Mobile Number *</label>
+        <input id="checkout-cust-number" type="tel" value="${activeCustomerData.number}" placeholder="e.g. 0917 123 4567"
+          style="width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid #fbcfe8;font-size:13.5px;outline:none;" />
+      </div>
+
+      <div>
+        <label style="display:block;font-size:12px;font-weight:700;color:#1f1627;margin-bottom:5px;">Complete Delivery Address *</label>
+        <textarea id="checkout-cust-address" rows="3" placeholder="House No., Street, Barangay, City/Municipality, Province"
+          style="width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid #fbcfe8;font-size:13.5px;outline:none;font-family:inherit;resize:vertical;">${activeCustomerData.address}</textarea>
+      </div>
+
+      <p id="checkout-form-error" style="display:none;margin:0;color:#e11d48;font-size:12px;font-weight:600;"></p>
+
+      <button type="button" onclick="submitCustomerFormStep()"
+        style="width:100%;background:#d61f69;color:#ffffff;border:none;padding:13px 20px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px;box-shadow:0 8px 20px rgba(214,31,105,0.28);">
+        Proceed to GCash Payment →
+      </button>
+    </div>
+  `;
+
+  modal.style.display = "flex";
+}
+
+function submitCustomerFormStep() {
+  const name = (document.getElementById("checkout-cust-name").value || "").trim();
+  const number = (document.getElementById("checkout-cust-number").value || "").trim();
+  const address = (document.getElementById("checkout-cust-address").value || "").trim();
+  const errorEl = document.getElementById("checkout-form-error");
+
+  if (!name || !number || !address) {
+    errorEl.textContent = "Please fill up your Name, Mobile Number, and Delivery Address first.";
+    errorEl.style.display = "block";
+    return;
+  }
+
+  errorEl.style.display = "none";
+  activeCustomerData = { name, number, address };
+  openGcashQrStep();
+}
+
+function openGcashQrStep() {
+  const body = document.getElementById("lumi-checkout-body");
+  const totalAmount = activeCheckoutItems.reduce(
+    (sum, i) => sum + Number(i.price) * (Number(i.qty) || 1),
+    0
+  );
+
+  body.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <div>
+        <span style="font-size:11px;font-weight:800;color:#007dfe;letter-spacing:0.06em;">STEP 2 OF 2 • GCASH PAYMENT</span>
+        <h3 style="margin:2px 0 0;font-family:'Playfair Display',serif;font-size:21px;color:#1f1627;">Scan GCash QR to Pay</h3>
+      </div>
+      <button type="button" onclick="closeLumiCheckout()" style="background:#fff0f6;color:#d61f69;border:none;width:32px;height:32px;border-radius:50%;font-size:16px;font-weight:700;cursor:pointer;">✕</button>
+    </div>
+
+    <div style="text-align:center;background:linear-gradient(180deg,#eef6ff 0%,#ffffff 100%);border:1.5px solid #bfdbfe;border-radius:18px;padding:16px;margin-bottom:14px;">
+      <span style="display:inline-block;background:#007dfe;color:#ffffff;font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:10px;">
+        AMOUNT TO PAY: ₱${totalAmount.toLocaleString()}
+      </span>
+
+      <div style="background:#ffffff;padding:10px;border-radius:14px;display:inline-block;box-shadow:0 6px 18px rgba(0,125,254,0.12);margin-bottom:12px;">
+        <img
+          id="lumi-gcash-qr-img"
+          src="${resolvedQrUrl}"
+          alt="GCash QR Code"
+          onerror="handleQrFallback(this)"
+          style="width:210px;height:210px;object-fit:contain;display:block;border-radius:8px;"
+        />
+      </div>
+
+      <div style="background:#ffffff;border:1px solid #dbeafe;border-radius:12px;padding:10px 14px;text-align:left;">
+        <div style="font-size:11px;color:#64748b;font-weight:600;">GCASH ACCOUNT NAME</div>
+        <div style="font-size:14px;font-weight:800;color:#0f172a;margin-bottom:6px;">${GCASH_DETAILS.accountName}</div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:11px;color:#64748b;font-weight:600;">GCASH NUMBER</div>
+            <div style="font-size:15px;font-weight:800;color:#007dfe;">${GCASH_DETAILS.accountNumber}</div>
+          </div>
+          <button type="button" onclick="copyGcashNumber(this)"
+            style="background:#eff6ff;color:#007dfe;border:1px solid #93c5fd;padding:6px 12px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;">
+            Copy
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <label style="display:block;font-size:12px;font-weight:700;color:#1f1627;margin-bottom:5px;">GCash Reference No. (Optional)</label>
+      <input id="checkout-gcash-ref" type="text" placeholder="Enter 13-digit GCash Ref. No. after paying"
+        style="width:100%;padding:10px 14px;border-radius:12px;border:1.5px solid #fbcfe8;font-size:13px;outline:none;" />
+    </div>
+
+    <div style="display:flex;gap:10px;">
+      <button type="button" onclick="openCustomerFormStep()"
+        style="flex:0.45;background:#ffffff;color:#4b4254;border:1.5px solid #fbcfe8;padding:12px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;">
+        ← Back
+      </button>
+      <button type="button" onclick="completeGcashOrder()"
+        style="flex:1;background:#d61f69;color:#ffffff;border:none;padding:12px 18px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(214,31,105,0.28);">
+        I Have Paid • Place Order
+      </button>
+    </div>
+  `;
+}
+
+function handleQrFallback(imgEl) {
+  const step = Number(imgEl.dataset.retry || "0");
+  const fallbacks = [
+    "images/gcash-qr.png",
+    "images/gcash.jpg",
+    "images/gcash.png",
+    "images/qr.jpg",
+    "images/qr.png"
+  ];
+  if (step < fallbacks.length) {
+    imgEl.dataset.retry = String(step + 1);
+    imgEl.src = fallbacks[step];
+  } else {
+    imgEl.onerror = null;
   }
 }
+
+function copyGcashNumber(btn) {
+  const cleanNum = GCASH_DETAILS.accountNumber.replace(/\s+/g, "");
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(cleanNum);
+  }
+  btn.textContent = "Copied!";
+  setTimeout(() => {
+    btn.textContent = "Copy";
+  }, 1800);
+}
+
+async function completeGcashOrder() {
+  const refNo = (document.getElementById("checkout-gcash-ref").value || "").trim();
+  const orderId = "LUMI-2026-" + Math.floor(100 + Math.random() * 900);
+  const totalAmount = activeCheckoutItems.reduce(
+    (sum, i) => sum + Number(i.price) * (Number(i.qty) || 1),
+    0
+  );
+
+  const newOrder = {
+    orderId,
+    customer: activeCustomerData,
+    items: activeCheckoutItems,
+    total: totalAmount,
+    gcashRef: refNo || "Pending Verification",
+    status: "Payment Submitted • Preparing for Dispatch",
+    createdAt: new Date().toLocaleString()
+  };
+
+  // Save order locally para gumana sa Track Order
+  const savedOrders = JSON.parse(localStorage.getItem("lumi_orders") || "[]");
+  savedOrders.push(newOrder);
+  localStorage.setItem("lumi_orders", JSON.stringify(savedOrders));
+
+  // I-clear ang shopping bag
+  localStorage.setItem("lumi_cart", "[]");
+  syncBagBadge();
+
+  // I-send sa Google Apps Script backend kung naka-configure
+  try {
+    const gasUrl = typeof CONFIG !== "undefined" ? (CONFIG.GAS_URL || CONFIG.APPS_SCRIPT_URL) : "";
+    if (gasUrl && gasUrl.startsWith("http")) {
+      fetch(gasUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "createOrder", order: newOrder })
+      });
+    }
+  } catch (e) {
+    console.warn("Apps Script order sync skipped:", e);
+  }
+
+  const body = document.getElementById("lumi-checkout-body");
+  body.innerHTML = `
+    <div style="text-align:center;padding:12px 4px;">
+      <div style="width:56px;height:56px;border-radius:50%;background:#dcfce7;color:#16a34a;font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">✓</div>
+      <h3 style="margin:0 0 6px;font-family:'Playfair Display',serif;font-size:24px;color:#1f1627;">Order Confirmed!</h3>
+      <p style="margin:0 0 16px;font-size:13.5px;color:#5c5266;">Thank you, <strong>${activeCustomerData.name}</strong>! We are verifying your GCash payment.</p>
+
+      <div style="background:#fff5f8;border:1px solid #fce7f3;border-radius:16px;padding:14px;text-align:left;font-size:13px;margin-bottom:18px;">
+        <div style="margin-bottom:6px;"><strong>Order ID:</strong> <span style="color:#d61f69;font-weight:800;">${orderId}</span></div>
+        <div style="margin-bottom:6px;"><strong>Total Paid:</strong> ₱${totalAmount.toLocaleString()}</div>
+        <div style="margin-bottom:6px;"><strong>Mobile:</strong> ${activeCustomerData.number}</div>
+        <div><strong>Deliver To:</strong> ${activeCustomerData.address}</div>
+      </div>
+
+      <button type="button" onclick="closeLumiCheckout()"
+        style="width:100%;background:#d61f69;color:#ffffff;border:none;padding:13px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;">
+        Done &amp; Continue Shopping
+      </button>
+    </div>
+  `;
+}
+
+// Override Track Order para ipakita ang totoong na-place na order
+window.checkOrderStatus = function () {
+  const input = document.getElementById("track-order-input");
+  const out = document.getElementById("track-result");
+  if (!input || !out) return;
+
+  const code = input.value.trim().toUpperCase();
+  if (!code) {
+    out.textContent = "Please enter a valid Order ID.";
+    return;
+  }
+
+  const savedOrders = JSON.parse(localStorage.getItem("lumi_orders") || "[]");
+  const found = savedOrders.find((o) => o.orderId.toUpperCase() === code);
+
+  if (found) {
+    out.innerHTML = `
+      <div style="background:#fff5f8;border:1px solid #fbcfe8;border-radius:12px;padding:10px 12px;margin-top:8px;">
+        <strong>Order ${found.orderId}</strong><br/>
+        Status: <span style="color:#d61f69;font-weight:700;">${found.status}</span><br/>
+        Recipient: ${found.customer.name} (${found.customer.number})<br/>
+        Address: ${found.customer.address}
+      </div>
+    `;
+  } else {
+    out.textContent = `Order ${code}: Preparing for dispatch.`;
+  }
+};
 
 function syncBagBadge() {
   const cart = JSON.parse(localStorage.getItem("lumi_cart") || "[]");

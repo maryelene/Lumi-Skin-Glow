@@ -3,236 +3,495 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lumi Skin Glow | Korean & Local Skincare & Makeup Store Philippines</title>
-  <meta name="description" content="Shop authentic skincare and makeup at Lumi Skin Glow—foundation, concealer, blush, lip tints, loose powder, moisturizer, serum, toner, and cleanser with instant automated GCash QR checkout." />
-  <meta name="keywords" content="Lumi Skin Glow, skincare Philippines, makeup online store, lip tint, concealer, blush stick, aloe vera soothing gel, loose powder, GCash beauty store" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://lumi-skin-glow.vercel.app/" />
-
-  <!-- Open Graph / Social Meta -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Lumi Skin Glow | Radiance in Every Drop & Swipe" />
-  <meta property="og:description" content="Curated skincare and everyday makeup essentials with automated GCash checkout and AI beauty consultation." />
-  <meta property="og:image" content="images/foccallure-velvet-tint.jpg" />
-
-  <!-- Google Fonts -->
+  <title>Lumi Skin Glow | Skincare &amp; Makeup Curated for Filipina Skin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Separated Stylesheets -->
-  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/components.css" />
-
-  <!-- Google Structured Data (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Store",
-    "name": "Lumi Skin Glow",
-    "description": "Online beauty store offering curated skincare and makeup products in the Philippines with automated GCash payments.",
-    "currenciesAccepted": "PHP",
-    "paymentAccepted": "GCash, InstaPay",
-    "priceRange": "₱99 - ₱599",
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "148"
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #ffeef5 0%, #fff7fa 45%, #ffffff 100%);
+      color: #1f1627;
+      overflow-x: hidden;
     }
-  }
-  </script>
+
+    /* Navbar */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #fce7f3;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #1f1627;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #d61f69;
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #4b4254;
+      font-weight: 600;
+      font-size: 14px;
+      padding-bottom: 4px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #d61f69;
+      border-bottom: 2px solid #d61f69;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-outline-nav {
+      background: #ffffff;
+      border: 1px solid #fbcfe8;
+      color: #1f1627;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-bag {
+      background: #1f1627;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bag-pill {
+      background: #d61f69;
+      color: #ffffff;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 56px 24px 64px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #fce7f3;
+      color: #d61f69;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 4.6vw, 54px);
+      line-height: 1.12;
+      margin: 0 0 18px;
+      color: #1f1627;
+    }
+    .hero-title span {
+      color: #d61f69;
+    }
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #5c5266;
+      max-width: 540px;
+      margin: 0 0 28px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .btn-primary {
+      background: #d61f69;
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(214, 31, 105, 0.28);
+    }
+    .btn-secondary {
+      background: #ffffff;
+      color: #1f1627;
+      border: 1px solid #f9a8d4;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+    .stat-item strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: #d61f69;
+    }
+    .stat-item span {
+      font-size: 12px;
+      color: #6b6175;
+    }
+
+    /* Hero Feature Card */
+    .hero-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(214, 31, 105, 0.12);
+      border: 1px solid #fce7f3;
+    }
+    .hero-card-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 20px;
+      background: #fff5f8;
+      display: block;
+    }
+    .hero-card-footer {
+      padding: 16px 8px 4px;
+    }
+    .hero-card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .pill-bestseller {
+      background: #d61f69;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Best Sellers Section */
+    .featured-section {
+      max-width: 1200px;
+      margin: 20px auto 88px;
+      padding: 0 24px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      margin: 8px 0 0;
+      color: #1f1627;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 24px;
+    }
+
+    /* Floating AI Button & Modals */
+    .floating-ai-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #d61f69;
+      color: #ffffff;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(214, 31, 105, 0.35);
+      z-index: 150;
+    }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 22, 39, 0.45);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 24px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+    }
+
+    footer {
+      background: #fff5f8;
+      border-top: 1px solid #fce7f3;
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 13px;
+      color: #6b6175;
+    }
+
+    @media (max-width: 860px) {
+      .hero-section {
+        grid-template-columns: 1fr;
+        padding-top: 32px;
+      }
+    }
+  </style>
 </head>
-<body data-page="home">
-  <!-- Announcement Bar -->
-  <div class="announcement-bar">
-    Free Shipping on Orders ₱599+ &bull; Automated Instant GCash Verification &bull; 100% Authentic Beauty
-  </div>
+<body>
 
   <!-- Navigation Header -->
-  <header class="site-header">
-    <div class="container nav-container">
-      <a href="index.html" class="brand-logo">
-        <span class="logo-dot"></span> Lumi <span>Skin Glow</span>
-      </a>
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
-      <nav class="main-nav" id="mainNav">
-        <a href="index.html" class="nav-link active">Home</a>
-        <a href="products.html" class="nav-link">Shop All</a>
-        <a href="about.html" class="nav-link">About Us</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand"><span class="brand-dot"></span> Lumi Skin Glow</a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="products.html">Shop All</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
       </nav>
       <div class="nav-actions">
-        <button class="btn-icon" id="openTrackerBtn" title="Track Order">Track Order</button>
-        <button class="btn-cart" id="openCartBtn" aria-label="Open Shopping Cart">
-          Bag <span class="cart-badge" id="cartCount">0</span>
+        <button type="button" class="btn-outline-nav" onclick="openTrackModal()">Track Order</button>
+        <button type="button" class="btn-bag" onclick="openCartDrawer()">
+          Bag <span id="bag-count" class="bag-pill">0</span>
         </button>
       </div>
     </div>
   </header>
 
+  <!-- Hero Section -->
   <main>
-    <!-- Hero Section -->
     <section class="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <span class="pill-badge">New Glow Collection 2026</span>
-          <h1>Deconstruct Your Routine, Amplify Your <span>Natural Pink Glow</span></h1>
-          <p>
-            From hydrating aloe moisturizers, brightening serums, and gentle cleansers to velvet lip tints, creamy blush sticks, and weightless setting powders—curated for Filipina skin.
-          </p>
-          <div class="hero-cta-group">
-            <a href="products.html" class="btn btn-primary">Shop Skincare &amp; Makeup</a>
-            <button class="btn btn-outline" id="heroAskAiBtn">Ask LumiGlow AI</button>
-          </div>
-          <div class="hero-stats">
-            <div><strong>4.9/5</strong><span>Verified Glow Rating</span></div>
-            <div><strong>100%</strong><span>Authentic Curations</span></div>
-            <div><strong>GCash</strong><span>Auto-Verified Pay</span></div>
-          </div>
+      <div>
+        <span class="hero-badge">NEW GLOW COLLECTION 2026</span>
+        <h1 class="hero-title">Deconstruct Your Routine, Amplify Your <span>Natural Pink Glow</span></h1>
+        <p class="hero-desc">
+          From hydrating aloe moisturizers, brightening serums, and gentle cleansers to velvet lip tints, creamy blush sticks, and weightless setting powders—curated for Filipina skin.
+        </p>
+        <div class="hero-cta">
+          <a href="products.html" class="btn-primary">Shop Skincare &amp; Makeup</a>
+          <button type="button" class="btn-secondary" onclick="openChatWidget()">Ask LumiGlow AI</button>
         </div>
-        <div class="hero-visual">
-          <div class="hero-card-stack">
-            <img src="images/foccallure-velvet-tint.jpg" alt="Focallure Velvet Matte Lip Tint" class="hero-img-main" />
-            <div class="floating-promo-card">
-              <span class="promo-tag">Best Seller</span>
-              <strong>Velvet Blur Lip Tint</strong>
-              <p>Soft matte, non-clumpy finish &bull; ₱149</p>
-            </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>4.9/5</strong>
+            <span>Verified Glow Rating</span>
+          </div>
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span>Authentic Curations</span>
+          </div>
+          <div class="stat-item">
+            <strong>GCash</strong>
+            <span>Auto-Verified Pay</span>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Category Quick Links -->
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2>Shop by Glow Category</h2>
-          <p>Complete step-by-step skincare and everyday radiant makeup</p>
-        </div>
-        <div class="category-grid">
-          <a href="products.html?category=skincare" class="category-card">
-            <span class="cat-icon">&#10024;</span>
-            <h3>Skincare Essentials</h3>
-            <p>Cleanser, Toner, Serum &amp; Soothing Moisturizer</p>
-          </a>
-          <a href="products.html?category=makeup" class="category-card">
-            <span class="cat-icon">&#128132;</span>
-            <h3>Everyday Makeup</h3>
-            <p>Foundation, Concealer, Blush Stick, Lippies &amp; Powder</p>
-          </a>
-          <a href="products.html?filter=bestseller" class="category-card">
-            <span class="cat-icon">&#128150;</span>
-            <h3>Viral Best Sellers</h3>
-            <p>Top-rated student &amp; everyday beauty favorites</p>
-          </a>
+      <div class="hero-card">
+        <img
+          src="images/focallure-velvet-tint.jpg"
+          alt="Focallure Velvet Blur Lip Tint"
+          class="hero-card-img"
+          onerror="this.onerror=null;this.src='https://placehold.co/600x450/fce7f3/d61f69?text=Velvet+Blur+Lip+Tint';"
+        />
+        <div class="hero-card-footer">
+          <div class="hero-card-top">
+            <span class="pill-bestseller">Best Seller</span>
+            <strong style="font-size:17px;color:#1f1627;">Velvet Blur Lip Tint</strong>
+          </div>
+          <p style="margin:0;font-size:14px;color:#5c5266;">Soft matte, non-clumpy finish • <strong>₱149</strong></p>
         </div>
       </div>
     </section>
 
-    <!-- Featured Products -->
-    <section class="section section-tinted">
-      <div class="container">
-        <div class="section-header">
-          <h2>Featured Glow Picks</h2>
-          <p>Handpicked skincare &amp; makeup bestsellers ready for fast delivery</p>
-        </div>
-        <div class="product-grid" id="featuredProductsGrid"></div>
-        <div class="center-cta">
-          <a href="products.html" class="btn btn-primary">Explore Full Catalog</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Customer Testimonials & Interactive Review Submission -->
-    <section class="section" id="reviewsSection">
-      <div class="container">
-        <div class="section-header">
-          <h2>Verified Glow Reviews</h2>
-          <p>Real feedback stored directly in our cloud review database</p>
-        </div>
-        <div class="reviews-grid" id="reviewsGrid"></div>
-
-        <!-- Write a Review Card -->
-        <div class="review-form-box">
-          <h3>Share Your Lumi Skin Glow Experience</h3>
-          <form id="reviewForm" class="inline-review-form">
-            <input type="text" id="revAuthor" placeholder="Your Name (e.g., Clarissa M.)" required />
-            <select id="revProduct" required>
-              <option value="Focallure Velvet Matte Lip Tint">Focallure Velvet Matte Lip Tint</option>
-              <option value="Luxe Organix 99.85% Aloe Vera Soothing Gel">Luxe Organix Aloe Vera Soothing Gel</option>
-              <option value="O.TWO.O Full Coverage Liquid Concealer">O.TWO.O Liquid Concealer</option>
-              <option value="Sea Makeup Loose Setting Powder">Sea Makeup Loose Setting Powder</option>
-              <option value="Vice Cosmetics Creamy Blush Stick">Vice Cosmetics Creamy Blush Stick</option>
-              <option value="Lumi Silk Matte Foundation">Lumi Silk Matte Foundation</option>
-              <option value="Lumi Niacinamide Glow Serum">Lumi Niacinamide Glow Serum</option>
-            </select>
-            <select id="revRating" required>
-              <option value="5">5 Stars - Obsessed!</option>
-              <option value="4">4 Stars - Love it</option>
-              <option value="3">3 Stars - Good</option>
-            </select>
-            <input type="text" id="revComment" placeholder="Write your review..." required />
-            <button type="submit" class="btn btn-primary">Post Review</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- Newsletter & Social CTA -->
-    <section class="section section-pink-banner">
-      <div class="container newsletter-box">
+    <!-- Featured Products Section (Rendered by js/main.js) -->
+    <section class="featured-section">
+      <div class="section-header">
         <div>
-          <h2>Join the Pink Glow Club</h2>
-          <p>Get 10% off your first order with code <strong>GLOW10</strong> at GCash checkout.</p>
+          <span class="hero-badge" style="margin-bottom:0;">CURATED FAVORITES</span>
+          <h2>Best-Selling Glow Essentials</h2>
         </div>
-        <form id="newsletterForm" class="newsletter-form">
-          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
-          <button type="submit" class="btn btn-dark">Unlock GLOW10</button>
-        </form>
+        <a href="products.html" style="color:#d61f69;font-weight:700;text-decoration:none;font-size:14px;">View All Products →</a>
       </div>
+
+      <div id="featured-products" class="products-grid"></div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <a href="index.html" class="brand-logo footer-logo"><span class="logo-dot"></span> Lumi <span>Skin Glow</span></a>
-        <p>Your trusted destination for gentle skincare and flattering makeup essentials in the Philippines.</p>
-        <div class="social-links">
-          <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
-          <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a>
-        </div>
+  <!-- Bag / Cart Modal -->
+  <div id="cart-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="margin:0;font-family:'Playfair Display',serif;font-size:22px;">Your Glow Bag</h3>
+        <button type="button" onclick="closeModal('cart-modal')" style="background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
       </div>
-      <div>
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="products.html">Products</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="contact.html">Contact &amp; Support</a></li>
-        </ul>
+      <div id="cart-items-container" style="max-height:280px;overflow-y:auto;margin-bottom:16px;"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px;padding-top:12px;border-top:1px solid #fce7f3;margin-bottom:16px;">
+        <span>Total</span>
+        <span id="cart-total-amount">₱0</span>
       </div>
-      <div>
-        <h4>Customer Care</h4>
-        <ul>
-          <li><button class="link-btn" id="footerTrackBtn">Track GCash Order</button></li>
-          <li><button class="link-btn" id="openAdminBtn">Store Admin Panel</button></li>
-          <li><a href="contact.html">Shipping &amp; Returns</a></li>
-        </ul>
+      <button type="button" class="btn-primary" style="width:100%;" onclick="if(typeof proceedToCheckout==='function'){proceedToCheckout();}else{alert('Proceeding to checkout...');}">
+        Checkout with GCash
+      </button>
+    </div>
+  </div>
+
+  <!-- Track Order Modal -->
+  <div id="track-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;font-family:'Playfair Display',serif;font-size:22px;">Track Your Order</h3>
+        <button type="button" onclick="closeModal('track-modal')" style="background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:13px;color:#5c5266;margin-top:0;">Enter your Lumi Skin Glow Order ID to check status.</p>
+      <input id="track-order-input" type="text" placeholder="e.g. LUMI-2026-001" style="width:100%;padding:12px 16px;border-radius:12px;border:1px solid #fbcfe8;margin-bottom:12px;outline:none;" />
+      <button type="button" class="btn-primary" style="width:100%;" onclick="checkOrderStatus()">Check Status</button>
+      <div id="track-result" style="margin-top:12px;font-size:13px;color:#1f1627;"></div>
+    </div>
+  </div>
+
+  <!-- LumiGlow AI Chat Modal -->
+  <div id="chat-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;font-family:'Playfair Display',serif;font-size:20px;color:#d61f69;">✨ LumiGlow AI Assistant</h3>
+        <button type="button" onclick="closeModal('chat-modal')" style="background:none;border:none;font-size:20px;cursor:pointer;">✕</button>
+      </div>
+      <div id="chat-messages" style="height:220px;overflow-y:auto;background:#fff5f8;border-radius:14px;padding:12px;font-size:13px;margin-bottom:12px;">
+        <p style="margin:0;color:#4b4254;">Hi! Ask me for skincare routines or makeup shade recommendations for Filipina skin.</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <input id="chat-input" type="text" placeholder="Type your skincare question..." style="flex:1;padding:10px 14px;border-radius:999px;border:1px solid #fbcfe8;outline:none;" />
+        <button type="button" class="btn-primary" style="padding:10px 18px;" onclick="if(typeof sendChatMessage==='function'){sendChatMessage();}else{quickChatFallback();}">Send</button>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Lumi Skin Glow. Powered by GitHub, Vercel &amp; Google Drive JSON.</p>
-    </div>
+  </div>
+
+  <!-- Floating AI Button -->
+  <button type="button" class="floating-ai-btn" onclick="openChatWidget()">✨ LumiGlow AI</button>
+
+  <footer>
+    © 2026 Lumi Skin Glow. Curated Skincare &amp; Makeup for Filipina Skin.
   </footer>
 
-  <!-- Global Cart Drawer, GCash Checkout Modal, Order Tracker, Admin Panel & AI Chatbot -->
-  <div id="globalModalsRoot"></div>
+  <!-- Safe UI Helper Functions -->
+  <script>
+    function openCartDrawer() {
+      if (typeof renderCartDrawer === "function") renderCartDrawer();
+      else renderFallbackCart();
+      document.getElementById("cart-modal").style.display = "flex";
+    }
+    function openTrackModal() {
+      document.getElementById("track-modal").style.display = "flex";
+    }
+    function openChatWidget() {
+      document.getElementById("chat-modal").style.display = "flex";
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+    function renderFallbackCart() {
+      const box = document.getElementById("cart-items-container");
+      const totalEl = document.getElementById("cart-total-amount");
+      const cart = JSON.parse(localStorage.getItem("lumi_cart") || "[]");
+      if (!cart.length) {
+        box.innerHTML = "<p style='color:#6b6175;font-size:14px;text-align:center;padding:20px 0;'>Your bag is currently empty.</p>";
+        totalEl.textContent = "₱0";
+        return;
+      }
+      let total = 0;
+      box.innerHTML = cart.map(item => {
+        const sub = item.price * (item.qty || 1);
+        total += sub;
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #fdf2f8;font-size:13px;">
+          <div><strong>${item.brand ? item.brand + " - " : ""}${item.name}</strong><br><span style="color:#6b6175;">Qty: ${item.qty || 1}</span></div>
+          <strong>₱${sub.toLocaleString()}</strong>
+        </div>`;
+      }).join("");
+      totalEl.textContent = "₱" + total.toLocaleString();
+    }
+    function checkOrderStatus() {
+      const code = document.getElementById("track-order-input").value.trim();
+      const out = document.getElementById("track-result");
+      out.textContent = code ? `Order ${code}: Preparing for dispatch.` : "Please enter a valid Order ID.";
+    }
+    function quickChatFallback() {
+      const input = document.getElementById("chat-input");
+      const log = document.getElementById("chat-messages");
+      if (!input.value.trim()) return;
+      log.innerHTML += `<p style="margin:8px 0;text-align:right;"><strong>You:</strong> ${input.value}</p>`;
+      log.innerHTML += `<p style="margin:8px 0;color:#d61f69;"><strong>LumiGlow AI:</strong> For daily hydration and glass skin, pair Luxe Organix Aloe Vera Soothing Gel with Focallure Velvet Blur Lip Tint!</p>`;
+      input.value = "";
+      log.scrollTop = log.scrollHeight;
+    }
+  </script>
 
-  <!-- Separated JavaScripts -->
+  <!-- Tamang Pagkakasunod-sunod ng Scripts -->
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/cart.js"></script>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lumi-skin-glow.vercel.app/sitemap.xml

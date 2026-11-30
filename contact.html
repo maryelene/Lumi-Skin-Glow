@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Customer Support | Lumi Skin Glow</title>
+  <meta name="description" content="Reach Lumi Skin Glow for order support, shade matching, and skincare inquiries. Find our studio location on Google Maps and connect on social media." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lumi-skin-glow.vercel.app/contact" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-page="contact">
+  <div class="announcement-bar">
+    Need Shade Matching or Order Help? Chat with LumiGlow AI or Send Us a Message Below!
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo"><span class="logo-dot"></span> Lumi <span>Skin Glow</span></a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="products.html" class="nav-link">Shop All</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn-icon" id="openTrackerBtn">Track Order</button>
+        <button class="btn-cart" id="openCartBtn">Bag <span class="cart-badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="pill-badge">Customer Care</span>
+        <h1>Get in Touch With Us</h1>
+        <p>Questions about GCash payment verification, shade selection, or bulk orders? We reply fast.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <!-- Interactive Customer Service Form (Saves to Google Drive messages.json) -->
+        <div class="contact-card">
+          <h2>Send a Support Ticket</h2>
+          <p class="muted-text">Messages are logged directly into our cloud support queue.</p>
+          <form id="contactForm" class="stacked-form">
+            <label>
+              Full Name
+              <input type="text" id="contactName" placeholder="e.g., Mary Elene Bueno" required />
+            </label>
+            <label>
+              Email Address
+              <input type="email" id="contactEmail" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Topic
+              <select id="contactSubject" required>
+                <option value="Order & GCash Payment Support">Order &amp; GCash Payment Support</option>
+                <option value="Skincare & Shade Consultation">Skincare &amp; Shade Consultation</option>
+                <option value="Shipping & Delivery Inquiry">Shipping &amp; Delivery Inquiry</option>
+                <option value="Reseller / Bulk Inquiry">Reseller / Bulk Inquiry</option>
+              </select>
+            </label>
+            <label>
+              Message
+              <textarea id="contactMessage" rows="4" placeholder="Include your Order ID or GCash Ref No. if applicable..." required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">Submit Message</button>
+            <div id="contactFormStatus" class="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <!-- Interactive Google Map & Social Media Integration -->
+        <div class="contact-info-col">
+          <div class="contact-card">
+            <h2>Visit Our Beauty Hub</h2>
+            <p><strong>Location:</strong> Tagum City, Davao del Norte, Philippines</p>
+            <p><strong>Customer Service Hours:</strong> Mon – Sat, 9:00 AM – 7:00 PM PHT</p>
+            <p><strong>GCash Support Line:</strong> +63 952 637 ••••</p>
+
+            <div class="map-embed-wrap">
+              <iframe
+                title="Lumi Skin Glow Location Map"
+                src="https://www.google.com/maps?q=Tagum+City,+Davao+del+Norte,+Philippines&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+
+          <div class="contact-card social-hub-card">
+            <h3>Follow Our Daily Glow Community</h3>
+            <p>Watch live swatches, skincare routines, and restock alerts:</p>
+            <div class="social-pill-grid">
+              <a href="https://instagram.com" target="_blank" rel="noopener" class="social-pill">Instagram @lumiskinglow</a>
+              <a href="https://tiktok.com" target="_blank" rel="noopener" class="social-pill">TikTok @lumiskinglow.ph</a>
+              <a href="https://facebook.com" target="_blank" rel="noopener" class="social-pill">Facebook /LumiSkinGlowPH</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand-logo footer-logo"><span class="logo-dot"></span> Lumi <span>Skin Glow</span></a>
+        <p>Your trusted destination for gentle skincare and flattering makeup essentials in the Philippines.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact &amp; Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <ul>
+          <li><button class="link-btn" id="footerTrackBtn">Track GCash Order</button></li>
+          <li><button class="link-btn" id="openAdminBtn">Store Admin Panel</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Lumi Skin Glow. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <div id="globalModalsRoot"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/payment.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

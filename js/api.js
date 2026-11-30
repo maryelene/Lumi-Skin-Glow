@@ -1,4 +1,4 @@
-// js/api.js — Lumi Skin Glow Complete Product Catalog (No QR Fallback)
+// js/api.js — Lumi Skin Glow Product Catalog & Safe Image Resolver
 
 const LUMI_PRODUCTS = [
   {
@@ -10,15 +10,13 @@ const LUMI_PRODUCTS = [
     badge: "Best Seller",
     description: "Soft matte, non-clumpy lip tint with long-wear velvet blur finish.",
     image: "images/focallure-velvet-tint.jpg",
-    keywords: ["velvet", "blur", "pro-blur", "pk02", "nu01", "focallure-velvet"],
+    keywords: ["velvet", "blur", "pro-blur", "focallure-velvet"],
     fallbacks: [
       "images/focallure-velvet-tint.JPG",
       "images/focallure-velvet-tint.png",
       "images/focallure-velvet-tint.jpeg",
       "images/focallure-velvet-tint.webp",
-      "images/focallure-velvet-lip-tint.jpg",
-      "images/velvet-lip-tint.jpg",
-      "images/velvet-tint.jpg"
+      "images/velvet-lip-tint.jpg"
     ]
   },
   {
@@ -30,15 +28,13 @@ const LUMI_PRODUCTS = [
     badge: "Glow Kit",
     description: "Complete 4-in-1 rejuvenating set with Kojic Soap, Toner, Sunscreen SPF 30, and Night Cream.",
     image: "images/rejuv-set.jpg",
-    keywords: ["rejuv", "brilliant", "kojic", "rejuvenating", "facial-set"],
+    keywords: ["rejuv", "brilliant", "kojic", "rejuvenating"],
     fallbacks: [
       "images/rejuv-set.JPG",
       "images/rejuv-set.png",
       "images/rejuv-set.jpeg",
       "images/rejuv-set.webp",
-      "images/brilliant-rejuv-set.jpg",
-      "images/brilliant-skin-rejuv-set.jpg",
-      "images/brilliant-rejuv.jpg"
+      "images/brilliant-rejuv-set.jpg"
     ]
   },
   {
@@ -66,15 +62,13 @@ const LUMI_PRODUCTS = [
     badge: "Sensitive Safe",
     description: "Full Centella Asiatica regimen: Cleanser, Toner, Serum, Calming Cream, Moisturizer & Tinted SPF 30.",
     image: "images/cica-rescue-set.jpg",
-    keywords: ["cica", "rescue", "centella", "regimen", "calming"],
+    keywords: ["cica", "rescue", "centella", "calming"],
     fallbacks: [
       "images/cica-rescue-set.JPG",
       "images/cica-rescue-set.png",
       "images/cica-rescue-set.jpeg",
       "images/cica-rescue-set.webp",
-      "images/cica-rescue.jpg",
-      "images/luxe-organix-cica-rescue.jpg",
-      "images/cica-set.jpg"
+      "images/cica-rescue.jpg"
     ]
   },
   {
@@ -92,9 +86,7 @@ const LUMI_PRODUCTS = [
       "images/focallure-gloss-tint.png",
       "images/focallure-gloss-tint.jpeg",
       "images/focallure-gloss-tint.webp",
-      "images/focallure-mirror-tint.jpg",
-      "images/focallure-dewy-tint.jpg",
-      "images/glossy-lip-tint.jpg"
+      "images/focallure-mirror-tint.jpg"
     ]
   },
   {
@@ -112,7 +104,6 @@ const LUMI_PRODUCTS = [
       "images/focallure-juicy-tint.png",
       "images/focallure-juicy-tint.jpeg",
       "images/focallure-juicy-tint.webp",
-      "images/focallure-juicy-lip-tint.jpg",
       "images/juicy-lip-tint.jpg"
     ]
   },
@@ -140,15 +131,13 @@ const LUMI_PRODUCTS = [
     badge: "SPF 20",
     description: "Skin-perfecting breathable matte liquid foundation with 24-hour wear and mineral sunscreen.",
     image: "images/bareminerals-foundation.jpg",
-    keywords: ["bareminerals", "barepro", "mineral", "foundation", "24hr"],
+    keywords: ["bareminerals", "barepro", "mineral", "foundation"],
     fallbacks: [
       "images/bareminerals-foundation.JPG",
       "images/bareminerals-foundation.png",
       "images/bareminerals-foundation.jpeg",
       "images/bareminerals-foundation.webp",
-      "images/barepro-foundation.jpg",
-      "images/bare-minerals-foundation.jpg",
-      "images/foundation.jpg"
+      "images/barepro-foundation.jpg"
     ]
   },
   {
@@ -186,10 +175,9 @@ const LUMI_PRODUCTS = [
 window.LUMI_PRODUCTS = LUMI_PRODUCTS;
 window.PRODUCTS = LUMI_PRODUCTS;
 
-// Hahanapin lang ang eksaktong product image sa GitHub images/ folder (STRICTLY blocks qr/gcash files)
 async function enrichWithGitHubImages(products) {
   try {
-    const cachedFiles = sessionStorage.getItem("lumi_repo_images_v2");
+    const cachedFiles = sessionStorage.getItem("lumi_repo_images_v3");
     let imageFiles = cachedFiles ? JSON.parse(cachedFiles) : null;
 
     if (!imageFiles) {
@@ -207,20 +195,20 @@ async function enrichWithGitHubImages(products) {
               .filter((f) => {
                 const lower = f.name.toLowerCase();
                 const isImage = /\.(jpg|jpeg|png|webp|gif)$/i.test(lower);
-                const isPaymentOrNonProduct =
+                const isNonProduct =
                   lower.includes("qr") ||
                   lower.includes("gcash") ||
                   lower.includes("paymongo") ||
                   lower.includes("logo") ||
                   lower.includes("banner");
-                return f.type === "file" && isImage && !isPaymentOrNonProduct;
+                return f.type === "file" && isImage && !isNonProduct;
               })
               .map((f) => ({
                 name: f.name,
                 path: `images/${f.name}`,
                 download_url: f.download_url
               }));
-            sessionStorage.setItem("lumi_repo_images_v2", JSON.stringify(imageFiles));
+            sessionStorage.setItem("lumi_repo_images_v3", JSON.stringify(imageFiles));
             break;
           }
         }
@@ -240,7 +228,7 @@ async function enrichWithGitHubImages(products) {
 
       const keywordMatch = imageFiles.find((f) => {
         const lower = f.name.toLowerCase();
-        return !usedPaths.has(f.path) && prod.keywords.some((kw) => lower.includes(kw));
+        return !usedPaths.has(f.path) && Array.isArray(prod.keywords) && prod.keywords.some((kw) => lower.includes(kw));
       });
 
       if (keywordMatch) {
@@ -278,6 +266,7 @@ async function getStoreProducts() {
   }
 
   const resolvedList = await enrichWithGitHubImages(baseList);
-  window.PRODUCTS = resolvedList;
-  return resolvedList;
+  const finalResult = Array.isArray(resolvedList) && resolvedList.length > 0 ? resolvedList : baseList;
+  window.PRODUCTS = finalResult;
+  return finalResult;
 }

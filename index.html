@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumi Skin Glow | Korean & Local Skincare & Makeup Store Philippines</title>
+  <meta name="description" content="Shop authentic skincare and makeup at Lumi Skin Glow—foundation, concealer, blush, lip tints, loose powder, moisturizer, serum, toner, and cleanser with instant automated GCash QR checkout." />
+  <meta name="keywords" content="Lumi Skin Glow, skincare Philippines, makeup online store, lip tint, concealer, blush stick, aloe vera soothing gel, loose powder, GCash beauty store" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lumi-skin-glow.vercel.app/" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lumi Skin Glow | Radiance in Every Drop & Swipe" />
+  <meta property="og:description" content="Curated skincare and everyday makeup essentials with automated GCash checkout and AI beauty consultation." />
+  <meta property="og:image" content="images/foccallure-velvet-tint.jpg" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Separated Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+
+  <!-- Google Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Lumi Skin Glow",
+    "description": "Online beauty store offering curated skincare and makeup products in the Philippines with automated GCash payments.",
+    "currenciesAccepted": "PHP",
+    "paymentAccepted": "GCash, InstaPay",
+    "priceRange": "₱99 - ₱599",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "148"
+    }
+  }
+  </script>
+</head>
+<body data-page="home">
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    Free Shipping on Orders ₱599+ &bull; Automated Instant GCash Verification &bull; 100% Authentic Beauty
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="index.html" class="brand-logo">
+        <span class="logo-dot"></span> Lumi <span>Skin Glow</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="products.html" class="nav-link">Shop All</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn-icon" id="openTrackerBtn" title="Track Order">Track Order</button>
+        <button class="btn-cart" id="openCartBtn" aria-label="Open Shopping Cart">
+          Bag <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill-badge">New Glow Collection 2026</span>
+          <h1>Deconstruct Your Routine, Amplify Your <span>Natural Pink Glow</span></h1>
+          <p>
+            From hydrating aloe moisturizers, brightening serums, and gentle cleansers to velvet lip tints, creamy blush sticks, and weightless setting powders—curated for Filipina skin.
+          </p>
+          <div class="hero-cta-group">
+            <a href="products.html" class="btn btn-primary">Shop Skincare &amp; Makeup</a>
+            <button class="btn btn-outline" id="heroAskAiBtn">Ask LumiGlow AI</button>
+          </div>
+          <div class="hero-stats">
+            <div><strong>4.9/5</strong><span>Verified Glow Rating</span></div>
+            <div><strong>100%</strong><span>Authentic Curations</span></div>
+            <div><strong>GCash</strong><span>Auto-Verified Pay</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card-stack">
+            <img src="images/foccallure-velvet-tint.jpg" alt="Focallure Velvet Matte Lip Tint" class="hero-img-main" />
+            <div class="floating-promo-card">
+              <span class="promo-tag">Best Seller</span>
+              <strong>Velvet Blur Lip Tint</strong>
+              <p>Soft matte, non-clumpy finish &bull; ₱149</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Quick Links -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Shop by Glow Category</h2>
+          <p>Complete step-by-step skincare and everyday radiant makeup</p>
+        </div>
+        <div class="category-grid">
+          <a href="products.html?category=skincare" class="category-card">
+            <span class="cat-icon">&#10024;</span>
+            <h3>Skincare Essentials</h3>
+            <p>Cleanser, Toner, Serum &amp; Soothing Moisturizer</p>
+          </a>
+          <a href="products.html?category=makeup" class="category-card">
+            <span class="cat-icon">&#128132;</span>
+            <h3>Everyday Makeup</h3>
+            <p>Foundation, Concealer, Blush Stick, Lippies &amp; Powder</p>
+          </a>
+          <a href="products.html?filter=bestseller" class="category-card">
+            <span class="cat-icon">&#128150;</span>
+            <h3>Viral Best Sellers</h3>
+            <p>Top-rated student &amp; everyday beauty favorites</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <h2>Featured Glow Picks</h2>
+          <p>Handpicked skincare &amp; makeup bestsellers ready for fast delivery</p>
+        </div>
+        <div class="product-grid" id="featuredProductsGrid"></div>
+        <div class="center-cta">
+          <a href="products.html" class="btn btn-primary">Explore Full Catalog</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Testimonials & Interactive Review Submission -->
+    <section class="section" id="reviewsSection">
+      <div class="container">
+        <div class="section-header">
+          <h2>Verified Glow Reviews</h2>
+          <p>Real feedback stored directly in our cloud review database</p>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+
+        <!-- Write a Review Card -->
+        <div class="review-form-box">
+          <h3>Share Your Lumi Skin Glow Experience</h3>
+          <form id="reviewForm" class="inline-review-form">
+            <input type="text" id="revAuthor" placeholder="Your Name (e.g., Clarissa M.)" required />
+            <select id="revProduct" required>
+              <option value="Focallure Velvet Matte Lip Tint">Focallure Velvet Matte Lip Tint</option>
+              <option value="Luxe Organix 99.85% Aloe Vera Soothing Gel">Luxe Organix Aloe Vera Soothing Gel</option>
+              <option value="O.TWO.O Full Coverage Liquid Concealer">O.TWO.O Liquid Concealer</option>
+              <option value="Sea Makeup Loose Setting Powder">Sea Makeup Loose Setting Powder</option>
+              <option value="Vice Cosmetics Creamy Blush Stick">Vice Cosmetics Creamy Blush Stick</option>
+              <option value="Lumi Silk Matte Foundation">Lumi Silk Matte Foundation</option>
+              <option value="Lumi Niacinamide Glow Serum">Lumi Niacinamide Glow Serum</option>
+            </select>
+            <select id="revRating" required>
+              <option value="5">5 Stars - Obsessed!</option>
+              <option value="4">4 Stars - Love it</option>
+              <option value="3">3 Stars - Good</option>
+            </select>
+            <input type="text" id="revComment" placeholder="Write your review..." required />
+            <button type="submit" class="btn btn-primary">Post Review</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter & Social CTA -->
+    <section class="section section-pink-banner">
+      <div class="container newsletter-box">
+        <div>
+          <h2>Join the Pink Glow Club</h2>
+          <p>Get 10% off your first order with code <strong>GLOW10</strong> at GCash checkout.</p>
+        </div>
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+          <button type="submit" class="btn btn-dark">Unlock GLOW10</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand-logo footer-logo"><span class="logo-dot"></span> Lumi <span>Skin Glow</span></a>
+        <p>Your trusted destination for gentle skincare and flattering makeup essentials in the Philippines.</p>
+        <div class="social-links">
+          <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact &amp; Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <ul>
+          <li><button class="link-btn" id="footerTrackBtn">Track GCash Order</button></li>
+          <li><button class="link-btn" id="openAdminBtn">Store Admin Panel</button></li>
+          <li><a href="contact.html">Shipping &amp; Returns</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Lumi Skin Glow. Powered by GitHub, Vercel &amp; Google Drive JSON.</p>
+    </div>
+  </footer>
+
+  <!-- Global Cart Drawer, GCash Checkout Modal, Order Tracker, Admin Panel & AI Chatbot -->
+  <div id="globalModalsRoot"></div>
+
+  <!-- Separated JavaScripts -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/payment.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

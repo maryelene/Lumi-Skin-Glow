@@ -1,128 +1,127 @@
-// js/api.js
+// js/api.js — Lumi Skin Glow Complete Product Catalog & API Loader
 
 const LUMI_PRODUCTS = [
   {
     id: "lumi-01",
     brand: "Focallure",
-    name: "Velvet Blur Lip Tint",
+    name: "Velvet Matte Pro-Blur Lip Tint",
     category: "Makeup",
     price: 149,
     badge: "Best Seller",
-    description: "Soft matte, non-clumpy finish with all-day natural pink glow.",
+    description: "Soft matte, non-clumpy lip tint with long-wear velvet blur finish.",
     image: "images/focallure-velvet-tint.jpg"
   },
   {
     id: "lumi-02",
-    brand: "Luxe Organix",
-    name: "Aloe Vera Soothing Gel",
-    category: "Skincare",
-    price: 199,
-    badge: "Hydrating",
-    description: "99.85% pure aloe vera soothing moisturizer curated for Filipina skin.",
-    image: "images/aloe-gel.jpg"
-  },
-  {
-    id: "lumi-03",
-    brand: "Brilliant Skin",
-    name: "Rejuvenating Facial Set",
+    brand: "Brilliant Skin Essentials",
+    name: "Brilliant Rejuv Set (Facial Set)",
     category: "Skincare",
     price: 300,
     badge: "Glow Kit",
-    description: "Complete 4-in-1 facial set for brighter, glass-skin radiance.",
+    description: "Complete 4-in-1 rejuvenating set with Kojic Soap, Toner, Sunscreen SPF 30, and Night Cream.",
     image: "images/rejuv-set.jpg"
+  },
+  {
+    id: "lumi-03",
+    brand: "Luxe Organix",
+    name: "Aloe Vera 99.85% Soothing Gel (100mL)",
+    category: "Skincare",
+    price: 129,
+    badge: "Daily Essential",
+    description: "Alcohol-free & paraben-free hydrating soothing gel made in Korea for all skin types.",
+    image: "images/aloe-gel.jpg"
   },
   {
     id: "lumi-04",
     brand: "Luxe Organix",
-    name: "Cica Rescue Regimen Set",
+    name: "Cica Rescue Complete Skincare Set",
     category: "Skincare",
-    price: 449,
+    price: 899,
     badge: "Sensitive Safe",
-    description: "Calming Centella Asiatica skincare set to soothe and repair skin barrier.",
+    description: "Full Centella Asiatica regimen: Cleanser, Toner, Serum, Calming Cream, Moisturizer & Tinted SPF 30.",
     image: "images/cica-rescue-set.jpg"
   },
   {
     id: "lumi-05",
     brand: "Focallure",
-    name: "Mirror Dewy Lip Tint",
+    name: "Glossy Dewy Mirror Lip Tint",
     category: "Makeup",
     price: 159,
     badge: "Trending",
-    description: "High-shine glassy lip stain that keeps lips plump and moisturized.",
+    description: "High-shine glassy lip stain that leaves lips plump, juicy, and moisturized.",
     image: "images/focallure-gloss-tint.jpg"
   },
   {
     id: "lumi-06",
     brand: "Focallure",
-    name: "Juicy Hydrating Lip Tint",
+    name: "Juicy Hydrating Lip Tint (2g)",
     category: "Makeup",
     price: 149,
     badge: "Popular",
-    description: "Lightweight fruity water-gel tint with buildable rosy payoff.",
+    description: "Lightweight water-gel lip tint with buildable rosy payoff for everyday wear.",
     image: "images/focallure-juicy-tint.jpg"
   },
   {
     id: "lumi-07",
     brand: "O.TWO.O",
-    name: "Liquid Cover Concealer",
+    name: "Liquid Cover Full-Coverage Concealer",
     category: "Makeup",
     price: 179,
     badge: "High Coverage",
-    description: "Creamy, crease-proof liquid concealer that brightens dark circles.",
+    description: "Creamy, crease-proof liquid concealer that brightens under-eyes and covers blemishes.",
     image: "images/otwoo-concealer.jpg"
   },
   {
     id: "lumi-08",
     brand: "bareMinerals",
-    name: "BarePro 24HR Matte Foundation",
+    name: "BAREPRO 24 HR Wear Matte Liquid Foundation",
     category: "Makeup",
-    price: 399,
-    badge: "Long-Wear",
-    description: "Breathable oil-control liquid foundation suited for humid weather.",
+    price: 1850,
+    badge: "SPF 20",
+    description: "Skin-perfecting breathable matte liquid foundation with 24-hour wear and mineral sunscreen.",
     image: "images/bareminerals-foundation.jpg"
   },
   {
     id: "lumi-09",
     brand: "Sea Makeup",
-    name: "Loose Setting Powder",
+    name: "Acne Care Micro Translucent Loose Setting Powder",
     category: "Makeup",
-    price: 229,
+    price: 249,
     badge: "Oil Control",
-    description: "Micro-fine blurring setting powder for a smooth, poreless finish.",
+    description: "Weightless blurring loose powder that sets makeup and controls shine all day.",
     image: "images/sea-makeup-powder.jpg"
   },
   {
     id: "lumi-10",
     brand: "Vice Cosmetics",
-    name: "Creamy Blush Stick",
+    name: "One & Done Creamy Multistick Blush (8.5g)",
     category: "Makeup",
     price: 245,
     badge: "Pinoy Fave",
-    description: "Easy-to-blend cream blush stick for a fresh flushed pink cheek.",
+    description: "Smooth, blendable, and long-lasting cream blush stick for a natural flushed pink glow.",
     image: "images/vice-blush-stick.jpg"
   }
 ];
 
-// Global reference para magamit din ng cart.js at chatbot.js
 window.LUMI_PRODUCTS = LUMI_PRODUCTS;
 window.PRODUCTS = LUMI_PRODUCTS;
 
 async function getStoreProducts() {
   try {
-    const gasUrl = (typeof CONFIG !== "undefined") ? (CONFIG.GAS_URL || CONFIG.APPS_SCRIPT_URL) : "";
+    const gasUrl = typeof CONFIG !== "undefined" ? (CONFIG.GAS_URL || CONFIG.APPS_SCRIPT_URL) : "";
     if (gasUrl && gasUrl.startsWith("http")) {
-      const res = await fetch(`${gasUrl}?action=getProducts`);
-      if (res.ok) {
-        const data = await res.json();
-        const list = Array.isArray(data) ? data : data.products;
-        if (Array.isArray(list) && list.length > 0) {
-          window.PRODUCTS = list;
-          return list;
+      const response = await fetch(`${gasUrl}?action=getProducts`);
+      if (response.ok) {
+        const data = await response.json();
+        const remoteProducts = Array.isArray(data) ? data : data.products;
+        if (Array.isArray(remoteProducts) && remoteProducts.length > 0) {
+          window.PRODUCTS = remoteProducts;
+          return remoteProducts;
         }
       }
     }
   } catch (err) {
-    console.warn("Using built-in Lumi Skin Glow catalog:", err);
+    console.warn("Loaded local Lumi Skin Glow catalog:", err);
   }
   return LUMI_PRODUCTS;
 }
